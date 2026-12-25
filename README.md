@@ -11,7 +11,7 @@ Jogo da velha na web, em Python (Flask) com orientação a objetos, contra o com
     pip install -r requirements.txt
     python app.py
 
-Acesse http://127.0.0.1:5000
+Acesse o link fornecido pelo Flask
 
 ## Estrutura
 - `jogo.py`: regras (`Tabuleiro`, `Jogador`, computadores e `JogoDaVelha`)
