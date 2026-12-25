@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jogo da velha</title>
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>Jogo da velha</h1>
+
+  {% set vencedor = jogo.tabuleiro.vencedor() %}
+  <p class="status" role="status">
+    {% if vencedor == "X" %}Você venceu!
+    {% elif vencedor == "O" %}O computador venceu.
+    {% elif jogo.tabuleiro.terminou() %}Deu velha!
+    {% else %}Sua vez. Você é o X.{% endif %}
+  </p>
+
+  <form method="post" class="tabuleiro">
+    {% for casa in jogo.tabuleiro.casas %}
+    <button class="casa {{ casa|lower }} {{ 'venceu' if loop.index0 in linha }}"
+            formaction="{{ url_for('jogar', posicao=loop.index0) }}"
+            aria-label="Linha {{ loop.index0 // 3 + 1 }}, coluna {{ 'ABC'[loop.index0 % 3] }}: {{ casa if casa != ' ' else 'vazia' }}"
+            {{ 'disabled' if casa != ' ' or jogo.tabuleiro.terminou() }}>{{ casa }}</button>
+    {% endfor %}
+  </form>
+
+  <p>Você {{ placar.X }}, computador {{ placar.O }}, empates {{ placar.empate }}</p>
+
+  <form method="post" action="{{ url_for('novo') }}" class="controles">
+    <label>Nível
+      <select name="nivel">
+        <option value="facil" {{ 'selected' if jogo.nivel == 'facil' }}>Fácil</option>
+        <option value="dificil" {{ 'selected' if jogo.nivel == 'dificil' }}>Impossível</option>
+      </select>
+    </label>
+    <button>Nova partida</button>
+  </form>
+</main>
+</body>
+</html>
